@@ -79,7 +79,18 @@ document.addEventListener('DOMContentLoaded', () => {
             description: 'Любознательный и игривый кот. Любит исследовать новые места.',
             status: 'На передержке',
             statusClass: 'status-foster'
-        }
+        },
+        {
+            id: 'timosha',
+            name: 'Тимоша',
+            category: 'Кот',
+            age: '2 года',
+            gender: 'Мальчик',
+            image: 'images/кош4.jpg',
+            description: 'Спокойный и ласковый кот, любит лежать на коленях.',
+            status: 'Ищет дом',
+            statusClass: 'status-home'
+        },
     ];
 
     // Получение избранного из localStorage
