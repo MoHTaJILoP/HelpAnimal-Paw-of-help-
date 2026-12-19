@@ -46,6 +46,18 @@ document.addEventListener('DOMContentLoaded', () => {
             status: 'Ищет дом',
             statusClass: 'status-home'
         },
+        
+        {
+            id: 'bim',
+            name: 'bim',
+            category: 'Собака',
+            age: '3 года',
+            gender: 'Мальчик',
+            image: 'images/соб4.jpg',
+            description: 'Весёлый и ласковый пёс, обожает детей и игры на свежем воздухе.',
+            status: 'Ищет дом',
+            statusClass: 'status-home'
+        },
         {
             id: 'rex',
             name: 'Рекс',
