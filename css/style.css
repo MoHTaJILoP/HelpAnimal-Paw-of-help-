@@ -373,6 +373,15 @@ a {
     box-shadow: var(--shadow);
 }
 
+#animal-photo.animal-photo-contain {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+    background: #ffffff;
+}
+
 #animal-name {
     color: var(--green-dark);
 }
