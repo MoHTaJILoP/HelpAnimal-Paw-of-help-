@@ -901,3 +901,38 @@ body[data-theme="dark"] .footer-bottom {
     color: var(--green);
     font-weight: 700;
 }
+
+
+/* Центрирование содержимого подвала */
+.site-footer .footer-main > .row {
+    justify-content: center;
+}
+
+.site-footer .footer-column {
+    text-align: center;
+}
+
+.site-footer .footer-logo {
+    justify-content: center;
+}
+
+.site-footer .footer-description {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.site-footer .footer-contact {
+    justify-content: center;
+}
+
+.site-footer .footer-bottom {
+    justify-content: center;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+@media (max-width: 767px) {
+    .site-footer .footer-bottom {
+        align-items: center;
+    }
+}
