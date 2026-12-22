@@ -754,3 +754,116 @@ main.container {
         height: 45px;
     }
 }
+
+
+/* =================================
+   ТЁМНАЯ ТЕМА
+================================= */
+
+body[data-theme="dark"] {
+    --cream: #17212b;
+    --text: #e7edf3;
+    --muted: #aab6c2;
+    --white: #202d39;
+    --green-light: #263b4d;
+    background: #17212b;
+    color: #e7edf3;
+}
+
+body[data-theme="dark"] .navbar,
+body[data-theme="dark"] .site-footer,
+body[data-theme="dark"] .story-card,
+body[data-theme="dark"] .pet-card,
+body[data-theme="dark"] .sim-card,
+body[data-theme="dark"] .modal-content,
+body[data-theme="dark"] .account-card {
+    background: #202d39 !important;
+    color: #e7edf3;
+}
+
+body[data-theme="dark"] .navbar .nav-link,
+body[data-theme="dark"] .navbar-brand,
+body[data-theme="dark"] .footer-heading,
+body[data-theme="dark"] .footer-contact,
+body[data-theme="dark"] .footer-description,
+body[data-theme="dark"] .section-title,
+body[data-theme="dark"] .story-card h2,
+body[data-theme="dark"] .story-card h3,
+body[data-theme="dark"] .form-label {
+    color: #e7edf3 !important;
+}
+
+body[data-theme="dark"] .page-header,
+body[data-theme="dark"] .section-padding,
+body[data-theme="dark"] main {
+    background-color: #17212b;
+}
+
+body[data-theme="dark"] .form-control,
+body[data-theme="dark"] .form-select {
+    background-color: #17212b;
+    border-color: #526475;
+    color: #e7edf3;
+}
+
+body[data-theme="dark"] .form-control::placeholder {
+    color: #aab6c2;
+}
+
+body[data-theme="dark"] .modal-header {
+    background: #263b4d;
+}
+
+body[data-theme="dark"] .footer-bottom {
+    border-color: #405363;
+}
+
+.theme-toggle {
+    min-width: 42px;
+    padding: 6px 10px;
+    margin: 4px 8px;
+}
+
+/* =================================
+   ЛИЧНЫЙ КАБИНЕТ
+================================= */
+
+.account-section {
+    min-height: 65vh;
+    padding: 65px 0;
+}
+
+.account-card {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 32px;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: var(--shadow);
+}
+
+.account-card h1,
+.account-card h2 {
+    color: var(--green-dark);
+}
+
+.account-message {
+    display: none;
+    padding: 12px 14px;
+    margin-top: 16px;
+    border-radius: 10px;
+    background: var(--green-light);
+    color: var(--green-dark);
+}
+
+.account-message.show {
+    display: block;
+}
+
+.account-switch {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--green);
+    font-weight: 700;
+}
