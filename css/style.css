@@ -418,36 +418,161 @@ main.container {
    ПОДВАЛ
 ================================= */
 
+/* =================================
+   КЛАССИЧЕСКИЙ ПОДВАЛ
+================================= */
+
 .site-footer {
-    padding: 45px 0 20px;
-    color: white;
-    background: var(--green-dark);
+    padding: 45px 0 18px;
+    color: #ffffff;
+    background: linear-gradient(120deg, #29465C, #426B8A);
 }
 
-.site-footer h3 {
-    color: white;
+.footer-main {
+    padding-bottom: 35px;
+}
+
+.footer-column {
+    padding-left: 25px;
+    padding-right: 25px;
+}
+
+.footer-column:not(:first-child) {
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 18px;
+    color: #ffffff;
+    font-size: 1.65rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.footer-logo:hover {
+    color: #E9A15B;
+}
+
+.footer-logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.13);
+    font-size: 1.8rem;
+}
+
+.footer-description {
+    max-width: 310px;
+    margin: 0;
+    color: #dce7ee;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.footer-heading {
+    margin-bottom: 20px;
+    color: #ffffff;
+    font-size: 1.1rem;
     font-weight: 800;
 }
 
-.site-footer p {
-    color: #dce9dc;
-}
-
-.site-footer a {
+.site-footer .footer-column > a:not(.footer-logo) {
     display: block;
     width: fit-content;
-    margin-bottom: 8px;
-    color: #dce9dc;
+    margin-bottom: 11px;
+    color: #dce7ee;
+    font-size: 0.93rem;
+    text-decoration: none;
+    transition: 0.2s;
 }
 
-.site-footer a:hover {
-    color: var(--orange);
+.site-footer .footer-column > a:not(.footer-logo):hover {
+    color: #E9A15B;
+    transform: translateX(4px);
 }
 
-.site-footer hr {
-    border-color: rgba(255,255,255,.25);
+.footer-contact {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-bottom: 15px;
+    color: #dce7ee;
+    font-size: 0.92rem;
+    line-height: 1.5;
 }
 
+.footer-contact span {
+    min-width: 20px;
+    color: #E9A15B;
+    font-size: 1.15rem;
+}
+
+.site-footer .footer-location-link {
+    color: #E9A15B !important;
+    font-weight: 700;
+}
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: #dce7ee;
+    font-size: 0.85rem;
+}
+
+.footer-bottom span {
+    color: #E9A15B;
+}
+
+/* Адаптация для телефонов */
+@media (max-width: 991px) {
+    .footer-column {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .footer-column:nth-child(3) {
+        border-left: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .site-footer {
+        padding-top: 35px;
+    }
+
+    .footer-column {
+        border-left: none !important;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .footer-main {
+        padding-bottom: 20px;
+    }
+
+    .footer-heading {
+        margin-bottom: 14px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
 /* =================================
    ФОРМЫ И МОДАЛЬНЫЕ ОКНА
 ================================= */

@@ -10,13 +10,16 @@
 </head>
 <body>
 
-<!-- Навигация -->
 <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
     <div class="container">
-        <a class="navbar-brand fw-bold" href="index.html">🐾 Лапа помощи</a>
+        <a class="navbar-brand fw-bold" href="index.html">
+            🐾 Лапа помощи
+        </a>
 
         <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar" aria-expanded="false"
+                aria-label="Открыть меню">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -29,22 +32,26 @@
                     <a class="nav-link active" href="catalog.html">Наши животные</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="contacts.html">Контакты</a>
-                </li>
-                <li class="nav-item">
                     <a class="nav-link" href="favorites.html">
                         ♥ Избранное (<span data-favorites-count>0</span>)
                     </a>
                 </li>
-                <li class="nav-item ms-lg-3">
-                    <a class="btn btn-primary" href="order.html">Помочь приюту</a>
+                <li class="nav-item">
+                    <a class="nav-link" href="contacts.html">Контакты</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="reviews.html">Отзывы</a>
+                </li>
+                <li class="nav-item ms-lg-3">
+                <a class="btn btn-primary" href="order.html">
+                    Помочь приюту
+                </a>
+</li>
             </ul>
         </div>
     </div>
 </nav>
 
-<!-- Заголовок -->
 <section class="page-header">
     <div class="container text-center">
         <span class="section-label">Знакомьтесь с нашими подопечными</span>
@@ -55,22 +62,17 @@
     </div>
 </section>
 
-<!-- Каталог -->
 <section class="section-padding">
     <div class="container">
 
-        <!-- Поиск и фильтры -->
         <div class="filter-panel mb-5">
             <h2 class="h5 fw-bold mb-3">Найдите своего питомца</h2>
 
             <div class="row g-3 mb-4">
                 <div class="col-md-8">
-                    <input
-                        type="text"
-                        class="form-control"
-                        id="petSearch"
-                        placeholder="Поиск по имени..."
-                    >
+                    <input type="text" class="form-control"
+                           id="petSearch"
+                           placeholder="Поиск по имени...">
                 </div>
 
                 <div class="col-md-4">
@@ -104,10 +106,8 @@
             <p class="text-muted mt-3 mb-0" id="searchResults"></p>
         </div>
 
-        <!-- Карточки -->
         <div class="row g-4" id="petsCatalog">
 
-            <!-- Бублик -->
             <div class="col-md-6 col-lg-4" data-category="dog" data-age="2">
                 <article class="pet-card h-100">
                     <img src="images/соб1.jpg" alt="Собака Бублик">
@@ -119,17 +119,18 @@
                         <a href="product.html?animal=bublik" class="btn btn-primary w-100">
                             Подробнее
                         </a>
-                        <button type="button" class="btn btn-outline-primary w-100 mt-2" data-share-pet="bublik">
+                        <button type="button" class="btn btn-outline-primary w-100 mt-2"
+                                data-share-pet="bublik">
                             ↗ Поделиться
                         </button>
                     </div>
                 </article>
             </div>
-            <!-- Бим -->
+
             <div class="col-md-6 col-lg-4" data-category="dog" data-age="3">
                 <article class="pet-card h-100">
                     <img src="images/соб4.jpg" alt="Собака Бим">
-                        <div class="p-4">
+                    <div class="p-4">
                         <span class="status status-home">Ищет дом</span>
                         <h3 class="h4 mt-3">Бим</h3>
                         <p class="pet-description">Собака · 3 года · Мальчик</p>
@@ -137,13 +138,14 @@
                         <a href="product.html?animal=bim" class="btn btn-primary w-100">
                             Подробнее
                         </a>
-                        <button type="button" class="btn btn-outline-primary w-100 mt-2" data-share-pet="bim">
-                        ↗ Поделиться
+                        <button type="button" class="btn btn-outline-primary w-100 mt-2"
+                                data-share-pet="bim">
+                            ↗ Поделиться
                         </button>
                     </div>
                 </article>
             </div>
-            <!-- Луна -->
+
             <div class="col-md-6 col-lg-4" data-category="cat" data-age="1">
                 <article class="pet-card h-100">
                     <img src="images/кош1.jpg" alt="Кошка Луна">
@@ -155,14 +157,14 @@
                         <a href="product.html?animal=luna" class="btn btn-primary w-100">
                             Подробнее
                         </a>
-                        <button type="button" class="btn btn-outline-primary w-100 mt-2" data-share-pet="luna">
+                        <button type="button" class="btn btn-outline-primary w-100 mt-2"
+                                data-share-pet="luna">
                             ↗ Поделиться
                         </button>
                     </div>
                 </article>
             </div>
-            
-            <!-- Тимоша -->
+
             <div class="col-md-6 col-lg-4" data-category="cat" data-age="2">
                 <article class="pet-card h-100">
                     <img src="images/кош4.jpg" alt="Кот Тимоша">
@@ -174,14 +176,14 @@
                         <a href="product.html?animal=timosha" class="btn btn-primary w-100">
                             Подробнее
                         </a>
-                        <button type="button" class="btn btn-outline-primary w-100 mt-2" data-share-pet="timosha">
+                        <button type="button" class="btn btn-outline-primary w-100 mt-2"
+                                data-share-pet="timosha">
                             ↗ Поделиться
                         </button>
                     </div>
                 </article>
             </div>
 
-            <!-- Тайсон -->
             <div class="col-md-6 col-lg-4" data-category="dog" data-age="4">
                 <article class="pet-card h-100">
                     <img src="images/соб2.jpg" alt="Собака Тайсон">
@@ -193,14 +195,14 @@
                         <a href="product.html?animal=tyson" class="btn btn-primary w-100">
                             Подробнее
                         </a>
-                        <button type="button" class="btn btn-outline-primary w-100 mt-2" data-share-pet="tyson">
+                        <button type="button" class="btn btn-outline-primary w-100 mt-2"
+                                data-share-pet="tyson">
                             ↗ Поделиться
                         </button>
                     </div>
                 </article>
             </div>
-                
-            <!-- Муся -->
+
             <div class="col-md-6 col-lg-4" data-category="cat" data-age="3">
                 <article class="pet-card h-100">
                     <img src="images/кош2.jpg" alt="Кошка Муся">
@@ -212,14 +214,14 @@
                         <a href="product.html?animal=musya" class="btn btn-primary w-100">
                             Подробнее
                         </a>
-                        <button type="button" class="btn btn-outline-primary w-100 mt-2" data-share-pet="musya">
+                        <button type="button" class="btn btn-outline-primary w-100 mt-2"
+                                data-share-pet="musya">
                             ↗ Поделиться
                         </button>
                     </div>
                 </article>
             </div>
 
-            <!-- Рекс -->
             <div class="col-md-6 col-lg-4" data-category="dog" data-age="5">
                 <article class="pet-card h-100">
                     <img src="images/соб3.jpg" alt="Собака Рекс">
@@ -231,14 +233,14 @@
                         <a href="product.html?animal=rex" class="btn btn-primary w-100">
                             Подробнее
                         </a>
-                        <button type="button" class="btn btn-outline-primary w-100 mt-2" data-share-pet="rex">
+                        <button type="button" class="btn btn-outline-primary w-100 mt-2"
+                                data-share-pet="rex">
                             ↗ Поделиться
                         </button>
                     </div>
                 </article>
             </div>
 
-            <!-- Барсик -->
             <div class="col-md-6 col-lg-4" data-category="cat" data-age="2">
                 <article class="pet-card h-100">
                     <img src="images/кош3.jpg" alt="Кот Барсик">
@@ -250,7 +252,8 @@
                         <a href="product.html?animal=barsik" class="btn btn-primary w-100">
                             Подробнее
                         </a>
-                        <button type="button" class="btn btn-outline-primary w-100 mt-2" data-share-pet="barsik">
+                        <button type="button" class="btn btn-outline-primary w-100 mt-2"
+                                data-share-pet="barsik">
                             ↗ Поделиться
                         </button>
                     </div>
@@ -263,45 +266,187 @@
             <p class="text-muted">
                 Каждый питомец заслуживает заботы и любящей семьи.
             </p>
-            <a href="order.html" class="btn btn-primary btn-lg">
+            <button type="button" class="btn btn-primary btn-lg"
+                    data-bs-toggle="modal"
+                    data-bs-target="#orderModal"
+                    data-quick-help="adoption">
                 Оставить заявку
-            </a>
+            </button>
         </div>
 
     </div>
 </section>
 
-<!-- Подвал -->
+
+
 <footer class="site-footer">
     <div class="container">
-        <div class="row g-4">
-            <div class="col-md-6">
-                <h3 class="h5">🐾 Лапа помощи</h3>
-                <p>Помогаем бездомным животным найти новый дом.</p>
-            </div>
 
-            <div class="col-md-3">
-                <h3 class="h6">Навигация</h3>
-                <a href="index.html">Главная</a>
-                <a href="order.html">Помочь приюту</a>
-                <a href="contacts.html">Контакты</a>
-            </div>
+        <div class="footer-main">
+            <div class="row g-4">
 
-            <div class="col-md-3">
-                <h3 class="h6">Связаться</h3>
-                <p>+7 (900) 123-45-67</p>
-                <p>info@lapa-help.ru</p>
+                <div class="col-12 col-lg-4 footer-column footer-brand">
+                    <a href="index.html" class="footer-logo">
+                        <span class="footer-logo-icon">🐾</span>
+                        <span>Лапа помощи</span>
+                    </a>
+
+                    <p class="footer-description">
+                        Помогаем бездомным животным найти любящую семью.
+                        Вместе мы можем изменить их жизнь.
+                    </p>
+                </div>
+
+                <div class="col-6 col-lg-2 footer-column">
+                    <h3 class="footer-heading">Навигация</h3>
+                    <a href="index.html">Главная</a>
+                    <a href="catalog.html">Наши животные</a>
+                    <a href="favorites.html">Избранное</a>
+                    <a href="order.html">Помочь приюту</a>
+                    <a href="contacts.html">Контакты</a>
+                </div>
+
+                <div class="col-6 col-lg-3 footer-column">
+                    <h3 class="footer-heading">Связаться с нами</h3>
+
+                    <p class="footer-contact">
+                        <span>☎</span>
+                        +7 (900) 000-00-00
+                    </p>
+
+                    <p class="footer-contact">
+                        <span>✉</span>
+                        info@lapapomoshi.ru
+                    </p>
+
+                    <p class="footer-contact">
+                        <span>◷</span>
+                        Ежедневно, 10:00–18:00
+                    </p>
+                </div>
+
+                <div class="col-12 col-lg-3 footer-column">
+                    <h3 class="footer-heading">Наш приют</h3>
+
+                    <p class="footer-contact">
+                        <span>⌖</span>
+                        Москва, Научный проезд, д. 12
+                    </p>
+
+                    <a href="contacts.html" class="footer-location-link">
+                        Как нас найти →
+                    </a>
+                </div>
+
             </div>
         </div>
 
-        <hr>
-        <p class="text-center mb-0">
-            © 2026 Лапа помощи. Все права защищены.
-        </p>
+        <div class="footer-bottom">
+            <p>© 2026 Приют «Лапа помощи». Все права защищены.</p>
+            <p>Создано с любовью к животным <span>♥</span></p>
+        </div>
+
     </div>
 </footer>
 
+
+
+<div class="modal fade" id="orderModal" tabindex="-1"
+     aria-labelledby="orderModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="orderModalLabel">
+                    Оставить заявку
+                </h2>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="orderForm" class="js-demo-form" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label" for="order-name">Ваше имя</label>
+                        <input type="text" class="form-control"
+                               id="order-name" name="name" required>
+                        <div class="invalid-feedback">Укажите имя.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="order-phone">
+                            Номер телефона
+                        </label>
+                        <input type="tel" class="form-control"
+                               id="order-phone" name="phone"
+                               placeholder="+7 (___) ___-__-__" required>
+                        <div class="invalid-feedback">Укажите телефон.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="order-email">
+                            Электронная почта
+                        </label>
+                        <input type="email" class="form-control"
+                               id="order-email" name="email"
+                               placeholder="example@mail.ru" required>
+                        <div class="invalid-feedback">
+                            Укажите корректный email.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="help-type">
+                            Тип обращения
+                        </label>
+                        <select class="form-select" id="help-type"
+                                name="type" required>
+                            <option value="">Выберите вариант</option>
+                            <option value="adoption">Хочу взять животное домой</option>
+                            <option value="volunteer">Хочу стать волонтёром</option>
+                            <option value="help">Хочу помочь приюту</option>
+                            <option value="other">Другой вопрос</option>
+                        </select>
+                        <div class="invalid-feedback">
+                            Выберите тип обращения.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="order-message">
+                            Расскажите подробнее
+                        </label>
+                        <textarea class="form-control"
+                                  id="order-message" name="message"
+                                  rows="4"
+                                  placeholder="Ваше сообщение..."></textarea>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox"
+                               id="order-agree" required>
+                        <label class="form-check-label" for="order-agree">
+                            Я согласен на обработку персональных данных
+                        </label>
+                        <div class="invalid-feedback">
+                            Подтвердите согласие.
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Отправить заявку
+                    </button>
+
+                    <div class="alert alert-success mt-3 d-none"
+                         data-form-status role="status" aria-live="polite">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 <script src="js/main.js" defer></script>
+
 </body>
 </html>

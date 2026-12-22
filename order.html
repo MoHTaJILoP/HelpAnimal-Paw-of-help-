@@ -3,100 +3,294 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Оставить заявку — Лапа помощи</title>
+    <meta name="description" content="Узнайте, как помочь приюту для животных «Лапа помощи».">
+    <title>Помочь приюту — Лапа помощи</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
 
 <nav class="navbar navbar-expand-lg">
     <div class="container">
         <a class="navbar-brand fw-bold" href="index.html">🐾 Лапа помощи</a>
-        <div class="navbar-nav ms-auto">
-            <a class="nav-link" href="index.html">Главная</a>
-            <a class="nav-link" href="catalog.html">Наши животные</a>
-            <a class="nav-link" href="favorites.html">
-            ♥ Избранное (<span data-favorites-count>0</span>)</a>
-            <a class="nav-link active" href="order.html">Оставить заявку</a>
-            <a class="nav-link" href="contacts.html">Контакты</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar" aria-controls="mainNavbar"
+                aria-expanded="false" aria-label="Открыть меню">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <div class="navbar-nav ms-auto align-items-lg-center">
+                <a class="nav-link" href="index.html">Главная</a>
+                <a class="nav-link" href="catalog.html">Наши животные</a>
+                <a class="nav-link" href="favorites.html">
+                    ♥ Избранное (<span data-favorites-count>0</span>)
+                </a>
+                <a class="nav-link active" href="order.html">Помочь приюту</a>
+                <a class="nav-link" href="contacts.html">Контакты</a>
+            </div>
         </div>
     </div>
 </nav>
 
 <section class="page-header text-center py-5">
     <div class="container">
-        <span class="section-label">МЫ ЖДЁМ ИМЕННО ВАС</span>
-        <h1 class="section-title mt-2">Оставить заявку</h1>
-        <p class="section-subtitle">Расскажите нам, чем мы можем вам помочь</p>
+        <span class="section-label">КАЖДАЯ ПОМОЩЬ ВАЖНА</span>
+        <h1 class="section-title mt-2">Помочь приюту</h1>
+        <p class="section-subtitle">
+            Вместе мы можем сделать жизнь бездомных животных лучше.
+            Даже небольшой вклад имеет значение!
+        </p>
     </div>
 </section>
 
 <section class="section-padding">
-    <div class="container" style="max-width: 750px;">
-        <div class="story-card p-4 p-md-5">
-            <form id="orderForm">
-                <div class="mb-3">
-                    <label class="form-label">Ваше имя</label>
-                    <input type="text" class="form-control" name="name" required>
-                </div>
+    <div class="container">
 
-                <div class="mb-3">
-                    <label class="form-label">Номер телефона</label>
-                    <input type="tel" class="form-control" name="phone"
-                           placeholder="+7 (___) ___-__-__" required>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Электронная почта</label>
-                    <input type="email" class="form-control" name="email"
-                           placeholder="example@mail.ru" required>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Тип обращения</label>
-                    <select class="form-select" name="type" required>
-                        <option value="">Выберите вариант</option>
-                        <option>Хочу взять животное домой</option>
-                        <option>Хочу стать волонтёром</option>
-                        <option>Хочу помочь приюту</option>
-                        <option>Другой вопрос</option>
-                    </select>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Расскажите подробнее</label>
-                    <textarea class="form-control" name="message" rows="4"
-                              placeholder="Ваше сообщение..."></textarea>
-                </div>
-
-                <div class="form-check mb-4">
-                    <input class="form-check-input" type="checkbox" required id="agree">
-                    <label class="form-check-label" for="agree">
-                        Я согласен на обработку персональных данных
-                    </label>
-                </div>
-
-                <button type="submit" class="btn btn-primary w-100">
-                    Отправить заявку
-                </button>
-            </form>
+        <div class="text-center mb-5">
+            <h2 class="section-title">Как вы можете помочь?</h2>
+            <p class="section-subtitle mx-auto">
+                Выберите удобный для вас способ поддержки нашего приюта.
+            </p>
         </div>
+
+        <div class="row g-4">
+
+            <div class="col-12 col-md-6">
+                <div class="story-card p-4 h-100">
+                    <div class="display-4 mb-3">❤️</div>
+                    <h3 class="h4 mb-3">Финансовая помощь</h3>
+                    <p>
+                        Средства помогают оплачивать лечение животных,
+                        покупать лекарства, корм и необходимые принадлежности.
+                    </p>
+                    <button type="button" class="btn btn-primary mt-2"
+                            data-bs-toggle="modal" data-bs-target="#orderModal"
+                            data-quick-help="help">
+                        Хочу помочь
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <div class="story-card p-4 h-100">
+                    <div class="display-4 mb-3">🐾</div>
+                    <h3 class="h4 mb-3">Корм и необходимые вещи</h3>
+                    <p>
+                        Приюту всегда нужны сухой и влажный корм,
+                        миски, поводки, ошейники, игрушки и средства ухода.
+                    </p>
+                    <button type="button" class="btn btn-primary mt-2"
+                            data-bs-toggle="modal" data-bs-target="#orderModal"
+                            data-quick-help="help">
+                        Предложить помощь
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <div class="story-card p-4 h-100">
+                    <div class="display-4 mb-3">🤝</div>
+                    <h3 class="h4 mb-3">Волонтёрство</h3>
+                    <p>
+                        Вы можете помогать с уходом за животными,
+                        прогулками, уборкой и организацией мероприятий.
+                    </p>
+                    <button type="button" class="btn btn-primary mt-2"
+                            data-bs-toggle="modal" data-bs-target="#orderModal"
+                            data-quick-help="volunteer">
+                        Стать волонтёром
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <div class="story-card p-4 h-100">
+                    <div class="display-4 mb-3">🏡</div>
+                    <h3 class="h4 mb-3">Временная передержка</h3>
+                    <p>
+                        Если у вас есть возможность временно приютить животное,
+                        вы можете помочь ему дождаться постоянного дома.
+                    </p>
+                    <button type="button" class="btn btn-primary mt-2"
+                            data-bs-toggle="modal" data-bs-target="#orderModal"
+                            data-quick-help="help">
+                        Предложить передержку
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="story-card p-4 p-md-5 text-center mt-5">
+            <h2 class="section-title">Хотите подарить животному дом?</h2>
+            <p class="section-subtitle mx-auto">
+                Возможно, именно вы станете тем человеком,
+                которого давно ждёт один из наших питомцев.
+            </p>
+            <a href="catalog.html" class="btn btn-primary mt-3">
+                Посмотреть животных
+            </a>
+        </div>
+
+        <div class="text-center mt-5">
+            <h2 class="h3 mb-3">Есть вопросы?</h2>
+            <p class="text-muted">
+                Свяжитесь с нами — мы расскажем подробнее о способах помощи.
+            </p>
+            <a href="contacts.html" class="btn btn-outline-primary">
+                Наши контакты
+            </a>
+        </div>
+
     </div>
 </section>
 
-<footer class="site-footer text-center py-4">
+
+
+<footer class="site-footer">
     <div class="container">
-        <p class="mb-0">© 2026 Приют «Лапа помощи». Все права защищены.</p>
+
+        <div class="footer-main">
+            <div class="row g-4">
+
+                <div class="col-12 col-lg-4 footer-column footer-brand">
+                    <a href="index.html" class="footer-logo">
+                        <span class="footer-logo-icon">🐾</span>
+                        <span>Лапа помощи</span>
+                    </a>
+
+                    <p class="footer-description">
+                        Помогаем бездомным животным найти любящую семью.
+                        Вместе мы можем изменить их жизнь.
+                    </p>
+                </div>
+
+                <div class="col-6 col-lg-2 footer-column">
+                    <h3 class="footer-heading">Навигация</h3>
+                    <a href="index.html">Главная</a>
+                    <a href="catalog.html">Наши животные</a>
+                    <a href="favorites.html">Избранное</a>
+                    <a href="order.html">Помочь приюту</a>
+                    <a href="contacts.html">Контакты</a>
+                </div>
+
+                <div class="col-6 col-lg-3 footer-column">
+                    <h3 class="footer-heading">Связаться с нами</h3>
+                    <p class="footer-contact"><span>☎</span> +7 (900) 000-00-00</p>
+                    <p class="footer-contact"><span>✉</span> info@lapapomoshi.ru</p>
+                    <p class="footer-contact"><span>◷</span> Ежедневно, 10:00–18:00</p>
+                </div>
+
+                <div class="col-12 col-lg-3 footer-column">
+                    <h3 class="footer-heading">Наш приют</h3>
+                    <p class="footer-contact">
+                        <span>⌖</span> Москва, Научный проезд, д. 12
+                    </p>
+                    <a href="contacts.html" class="footer-location-link">
+                        Как нас найти →
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Приют «Лапа помощи». Все права защищены.</p>
+            <p>Создано с любовью к животным <span>♥</span></p>
+        </div>
+
     </div>
 </footer>
 
-<script>
-document.getElementById('orderForm').addEventListener('submit', function(event) {
-    event.preventDefault();
-    alert('Спасибо! Ваша заявка заполнена. Мы свяжемся с вами!');
-    this.reset();
-});
-</script>
+
+<div class="modal fade" id="orderModal" tabindex="-1"
+     aria-labelledby="orderModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="orderModalLabel">
+                    Оставить заявку
+                </h2>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="orderForm" class="js-demo-form" novalidate>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="order-name">Ваше имя</label>
+                        <input type="text" class="form-control"
+                               id="order-name" name="name" required>
+                        <div class="invalid-feedback">Укажите имя.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="order-phone">Номер телефона</label>
+                        <input type="tel" class="form-control"
+                               id="order-phone" name="phone"
+                               placeholder="+7 (___) ___-__-__" required>
+                        <div class="invalid-feedback">Укажите телефон.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="order-email">Электронная почта</label>
+                        <input type="email" class="form-control"
+                               id="order-email" name="email"
+                               placeholder="example@mail.ru" required>
+                        <div class="invalid-feedback">Укажите корректный email.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="help-type">Тип обращения</label>
+                        <select class="form-select" id="help-type" name="type" required>
+                            <option value="">Выберите вариант</option>
+                            <option value="adoption">Хочу взять животное домой</option>
+                            <option value="volunteer">Хочу стать волонтёром</option>
+                            <option value="help">Хочу помочь приюту</option>
+                            <option value="other">Другой вопрос</option>
+                        </select>
+                        <div class="invalid-feedback">Выберите тип обращения.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="order-message">
+                            Расскажите подробнее
+                        </label>
+                        <textarea class="form-control" id="order-message"
+                                  name="message" rows="4"
+                                  placeholder="Ваше сообщение..."></textarea>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox"
+                               id="order-agree" name="agree" required>
+                        <label class="form-check-label" for="order-agree">
+                            Я согласен на обработку персональных данных
+                        </label>
+                        <div class="invalid-feedback">Подтвердите согласие.</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Отправить заявку
+                    </button>
+
+                    <div class="alert alert-success mt-3 d-none"
+                         data-form-status role="status"></div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js" defer></script>
 
 </body>
 </html>
