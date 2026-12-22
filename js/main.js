@@ -485,7 +485,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const updateMode = () => {
         title.textContent = isRegister ? 'Регистрация' : 'Вход в личный кабинет';
         submit.textContent = isRegister ? 'Создать аккаунт' : 'Войти';
-        nameField.classList.toggle('d-none', !isRegister);
+        nameField.parentElement.classList.toggle('d-none', !isRegister);
         nameField.required = isRegister;
         switchButton.textContent = isRegister
             ? 'Уже есть аккаунт? Войти'
