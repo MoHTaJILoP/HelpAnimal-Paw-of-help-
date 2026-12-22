@@ -458,8 +458,10 @@ document.getElementById("animal-weight").textContent = animal.weight;
 document.getElementById("animal-vaccine").textContent = animal.vaccine;
 document.getElementById("animal-sterilization").textContent = animal.sterilization;
 
-document.getElementById("animal-photo").src = animal.photo;
-document.getElementById("animal-photo").alt = "Фотография: " + animal.name;
+const animalPhoto = document.getElementById("animal-photo");
+animalPhoto.src = animal.photo;
+animalPhoto.alt = "Фотография: " + animal.name;
+animalPhoto.classList.toggle("animal-photo-contain", animalId === "barsik");
 
 document.title = animal.name + " — Лапа помощи";
 
