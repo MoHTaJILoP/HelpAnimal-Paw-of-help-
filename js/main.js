@@ -407,3 +407,154 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+
+/* =================================
+   ТЁМНАЯ ТЕМА
+================================= */
+
+document.addEventListener('DOMContentLoaded', () => {
+    const themeButtons = document.querySelectorAll('[data-theme-toggle]');
+    const savedTheme = localStorage.getItem('lapapomoshi-theme') || 'light';
+
+    const applyTheme = (theme) => {
+        document.body.dataset.theme = theme;
+        themeButtons.forEach((button) => {
+            button.textContent = theme === 'dark' ? '☀️' : '🌙';
+            button.setAttribute(
+                'aria-label',
+                theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'
+            );
+            button.title = theme === 'dark' ? 'Светлая тема' : 'Тёмная тема';
+        });
+    };
+
+    applyTheme(savedTheme);
+
+    themeButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const nextTheme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('lapapomoshi-theme', nextTheme);
+            applyTheme(nextTheme);
+        });
+    });
+});
+
+/* =================================
+   ДЕМОНСТРАЦИОННЫЙ ЛИЧНЫЙ КАБИНЕТ
+================================= */
+
+document.addEventListener('DOMContentLoaded', () => {
+    const accountForm = document.getElementById('accountForm');
+    if (!accountForm) return;
+
+    const nameField = document.getElementById('accountName');
+    const emailField = document.getElementById('accountEmail');
+    const passwordField = document.getElementById('accountPassword');
+    const title = document.getElementById('accountTitle');
+    const submit = document.getElementById('accountSubmit');
+    const switchButton = document.getElementById('accountSwitch');
+    const message = document.getElementById('accountMessage');
+    const accountPanel = document.getElementById('accountPanel');
+    const authPanel = document.getElementById('authPanel');
+    const accountNameView = document.getElementById('accountNameView');
+    const accountEmailView = document.getElementById('accountEmailView');
+    const logoutButton = document.getElementById('accountLogout');
+    let isRegister = false;
+
+    const showMessage = (text) => {
+        message.textContent = text;
+        message.classList.add('show');
+    };
+
+    const getAccount = () => {
+        try {
+            return JSON.parse(localStorage.getItem('lapapomoshi-account') || 'null');
+        } catch {
+            return null;
+        }
+    };
+
+    const showAccount = (account) => {
+        authPanel.classList.add('d-none');
+        accountPanel.classList.remove('d-none');
+        accountNameView.textContent = account.name;
+        accountEmailView.textContent = account.email;
+    };
+
+    const updateMode = () => {
+        title.textContent = isRegister ? 'Регистрация' : 'Вход в личный кабинет';
+        submit.textContent = isRegister ? 'Создать аккаунт' : 'Войти';
+        nameField.classList.toggle('d-none', !isRegister);
+        nameField.required = isRegister;
+        switchButton.textContent = isRegister
+            ? 'Уже есть аккаунт? Войти'
+            : 'Нет аккаунта? Зарегистрироваться';
+        message.classList.remove('show');
+    };
+
+    const hashPassword = async (password) => {
+        if (!window.crypto || !crypto.subtle) {
+            throw new Error('Для работы личного кабинета откройте сайт через HTTPS.');
+        }
+        const data = new TextEncoder().encode(password);
+        const hash = await crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(hash))
+            .map((byte) => byte.toString(16).padStart(2, '0')).join('');
+    };
+
+    const existingAccount = getAccount();
+    if (existingAccount) showAccount(existingAccount);
+
+    switchButton.addEventListener('click', () => {
+        isRegister = !isRegister;
+        accountForm.reset();
+        updateMode();
+    });
+
+    accountForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!accountForm.reportValidity()) return;
+
+        const email = emailField.value.trim().toLowerCase();
+        const password = passwordField.value;
+        let account = getAccount();
+
+        try {
+            const passwordHash = await hashPassword(password);
+
+            if (isRegister) {
+                if (account) {
+                    showMessage('Аккаунт уже зарегистрирован в этом браузере. Войдите в него.');
+                    return;
+                }
+                account = {
+                    name: nameField.value.trim(),
+                    email,
+                    passwordHash
+                };
+                localStorage.setItem('lapapomoshi-account', JSON.stringify(account));
+                showAccount(account);
+            } else {
+                if (!account || account.email !== email || account.passwordHash !== passwordHash) {
+                    showMessage('Неверная почта или пароль. Проверьте данные.');
+                    return;
+                }
+                showAccount(account);
+            }
+        } catch (error) {
+            showMessage(error.message || 'Не удалось выполнить операцию.');
+        }
+    });
+
+    logoutButton.addEventListener('click', () => {
+        authPanel.classList.remove('d-none');
+        accountPanel.classList.add('d-none');
+        accountForm.reset();
+        isRegister = false;
+        updateMode();
+        showMessage('Вы вышли из личного кабинета.');
+    });
+
+    updateMode();
+});
