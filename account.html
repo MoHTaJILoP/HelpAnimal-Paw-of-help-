@@ -111,16 +111,5 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 <script src="js/main.js" defer></script>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    const name = document.getElementById('accountName');
-    const switchButton = document.getElementById('accountSwitch');
-    switchButton.addEventListener('click', () => {
-        const registerMode = document.getElementById('accountTitle').textContent === 'Регистрация';
-        name.required = !registerMode;
-        name.parentElement.classList.toggle('d-none', registerMode);
-    });
-});
-</script>
 </body>
 </html>
