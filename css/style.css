@@ -279,9 +279,12 @@ a {
 
 /* Индивидуальное кадрирование фотографий кошек в каталоге */
 .pet-card img[alt="Кошка Луна"],
-.pet-card img[alt="Кот Тимоша"],
-.pet-card img[alt="Кот Барсик"] {
+.pet-card img[alt="Кот Тимоша"] {
     object-position: center 22%;
+}
+
+.pet-card img[alt="Кот Барсик"] {
+    object-position: center top;
 }
 
 .pet-card h3 {
